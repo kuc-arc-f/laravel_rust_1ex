@@ -109,5 +109,9 @@ SMTP_PASS=you-pass (app password)
 SMTP_FROM=no-reply@example.com
 
 ```
+***
+### blog
+
+https://zenn.dev/knaka0209/scraps/c1c9d10ef19172
 
 ***
