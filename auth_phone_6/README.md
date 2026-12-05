@@ -23,3 +23,7 @@ laravel dev
 ```
 
 ***
+### blog
+
+https://zenn.dev/knaka0209/scraps/07a69e8475a707
+
