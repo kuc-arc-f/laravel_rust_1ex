@@ -11,7 +11,6 @@
 Laravel Rust , Phone Authrize Example
 
 * phone app: Google Authenticator
-* SMTP: gmail use
 * rustc 1.100.1
 * Linux
 ***
