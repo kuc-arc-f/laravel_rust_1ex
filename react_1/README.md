@@ -13,3 +13,7 @@ laravel Rust , React Example
 * Linux
 
 ***
+### blog
+
+https://zenn.dev/knaka0209/scraps/920de30d33ae93
+
