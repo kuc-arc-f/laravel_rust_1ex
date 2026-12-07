@@ -5,7 +5,7 @@ pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
         .create("todos", |table| {
             table.id();
             table.text("title");
-            table.text("content");
+            table.text("content").nullable();
             table.timestamps();
         })
         .await
