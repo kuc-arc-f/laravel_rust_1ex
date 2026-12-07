@@ -8,15 +8,8 @@
 
 ***
 
-laravel Rust , TODO Example
+laravel Rust , React Example
 
 * Linux
-
-***
-* .env
-```
-DB_CONNECTION=postgres
-DATABASE_URL=postgres://root:admin@localhost:5432/mydb
-```
 
 ***
