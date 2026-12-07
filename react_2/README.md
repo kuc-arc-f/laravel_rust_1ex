@@ -20,3 +20,6 @@ DATABASE_URL=postgres://root:admin@localhost:5432/mydb
 ```
 
 ***
+### blog
+
+https://zenn.dev/link/comments/e50136640eb332
