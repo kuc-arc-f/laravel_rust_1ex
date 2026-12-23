@@ -65,9 +65,6 @@ fn now() -> i64 {
 fn sha256_hex(s: &str) -> String {
     hex::encode(Sha256::digest(s.as_bytes()))
 }
-//fn otp_hash_hex(pepper: $str, user_id: i64, code: &str) -> String {
-//    sha256_hex(&format!("{}:{}:{}", pepper, user_id, code))
-//}
 
 pub async fn invoke(request: Request) -> laravel::Result<std::string::String> {
     let ret = "api_test".to_string();

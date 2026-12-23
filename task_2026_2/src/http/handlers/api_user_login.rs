@@ -31,7 +31,7 @@ pub fn verify_password(password: &str, stored_phc: &str) -> anyhow::Result<bool,
         Err(e) => Err("error, argon2.verify_password".to_string()), // その他エラー
     }
 }
-/// パスワードをハッシュ化して PHC 文字列を返す（DB にこの文字列を保存）
+/// パスワードをハッシュ化して PHC 文字列を返す
 pub fn hash_password(password: &str) -> anyhow::Result<String, String> {
     let argon2 = Argon2::default();
 

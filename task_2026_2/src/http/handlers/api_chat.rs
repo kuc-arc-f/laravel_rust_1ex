@@ -1,6 +1,5 @@
 //use anyhow::{ensure, Context, Result};
 use laravel::prelude::*;
-use laravel::db;
 
 use dotenvy::dotenv;
 use reqwest;
@@ -47,14 +46,6 @@ pub async fn add(request: Request) -> laravel::Result<std::string::String> {
     let text = res.text().await?;
     println!("Status: {}\nBody: {}", status, text);   
 
-    return Ok(json_response.to_string());
-
-
-    db::query!("INSERT INTO chats (name) VALUES ({req.name})")
-        .insert()
-        .await?;
-
-    json_response = json!({ "ret": 1 , "message": "".to_string() , "data": String::new() });
     return Ok(json_response.to_string());
 }
 

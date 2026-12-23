@@ -1,6 +1,5 @@
 //use anyhow::{ensure, Context, Result};
 use laravel::prelude::*;
-use laravel::db;
 
 use dotenvy::dotenv;
 use reqwest;
@@ -66,16 +65,6 @@ pub async fn add(request: Request) -> laravel::Result<std::string::String> {
     println!("Status: {}\nBody: {}", status, text);    
 
     return Ok(json_response.to_string());
-
-
-    db::query!(r#"INSERT INTO threads 
-     (chat_id, user_id , chat_post_id, body , created_at) 
-     VALUES ({req.chat_id}, {req.user_id}, {req.chat_post_id} ,{req.body}, NOW())"#)
-        .insert()
-        .await?;
-
-    json_response = json!({ "ret": 1 , "message": "".to_string() , "data": String::new() });
-    return Ok(json_response.to_string());
 }
 
 pub async fn delete(request: Request) -> laravel::Result<std::string::String> {
@@ -98,15 +87,6 @@ pub async fn delete(request: Request) -> laravel::Result<std::string::String> {
     };
     let api_path = format!("{api_url}/api/update");    
     println!("api_path={}", api_path);
-    return Ok(json_response.to_string());
-
-    db::query!(r#"DELETE FROM threads 
-    WHERE
-    id = {req.id}"#)
-        .delete()
-        .await?;
-
-    json_response = json!({ "ret": 1 , "message": "".to_string() , "data": String::new() });
     return Ok(json_response.to_string());
 }
 pub async fn list(request: Request) -> laravel::Result<std::string::String> {

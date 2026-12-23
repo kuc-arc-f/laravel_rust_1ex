@@ -45,48 +45,6 @@ pub async fn invoke(request: Request) -> laravel::Result<std::string::String> {
     //println!("email: {:?}, password: {:?}", req.email, req.password);
     let mut json_response = json!({ "ret": -1 , "message": "".to_string() , "data": "".to_string() });
 
-    /*
-    db::query!("INSERT INTO users (name , email, password_hash) VALUES ('', {email} , {phc})")
-        .insert()
-        .await?;
-    */
-
-    /*
-    let email = normalize_email(&req.email);
-    let password = req.password.clone();
-    if !valid_email(&email) {
-        println!("メールアドレスが不正です");
-        json_response = json!({ "ret": -1 , "data": "メールアドレスが不正です".to_string() });
-        return Ok(json_response.to_string());
-    }
-    if req.password.len() < 8 || req.password.len() > 128 {
-        println!("パスワードは 8〜128 文字にしてください");
-        json_response = json!({ "ret": -1 , "message": "パスワードは 8〜128 文字にしてください".to_string() ,"data": "".to_string() });
-        return Ok(json_response.to_string());
-    }
-    let users = db::query!("SELECT id, email_verified FROM users WHERE email = {email}")
-        .select_result_sets()
-        .await?;
-    let mut id_num = 0;
-    let mut count_num = 0;
-    for row in &users[0].rows {
-        id_num = row.try_get("id").unwrap();
-        println!("id={}", id_num);
-        count_num += 1;
-    }
-    println!("count_num={}", count_num);    
-    if count_num > 0 {
-        println!("メールアドレスはすでに登録されています");
-        json_response = json!({ "ret": -1 , "message": "メールアドレスはすでに登録されています".to_string() ,"data": "".to_string() });
-        return Ok(json_response.to_string());
-    }
-    let phc = hash_password(&password).expect("error , hash_password");
-    println!("phc: {}", phc);
-    db::query!("INSERT INTO users (name , email, password_hash) VALUES ('', {email} , {phc})")
-        .insert()
-        .await?;
-*/
-
     json_response = json!({ "ret": 1 , "message": "".to_string() , "data": String::new() });
     return Ok(json_response.to_string());
 }

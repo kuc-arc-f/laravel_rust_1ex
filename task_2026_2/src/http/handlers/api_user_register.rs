@@ -20,7 +20,7 @@ struct SendPost {
     table: String,
     sql: String,
 }
-/// パスワードをハッシュ化して PHC 文字列を返す（DB にこの文字列を保存）
+/// パスワードをハッシュ化して PHC 文字列を返す
 pub fn hash_password(password: &str) -> anyhow::Result<String, String> {
     let argon2 = Argon2::default();
 
