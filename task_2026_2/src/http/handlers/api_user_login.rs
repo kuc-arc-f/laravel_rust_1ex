@@ -99,24 +99,13 @@ pub async fn invoke(request: Request) -> laravel::Result<std::string::String> {
         password: String,
     }
     if status != 200 {
-        json_response = json!({ "ret": -1 , "message": "error, user NONE".to_string() ,"data": "".to_string() });
+        json_response = json!({ "ret": -1 , "message": text.to_string() ,"data": "".to_string() });
         return Ok(json_response.to_string());
     }
     let user_row: ResUser = serde_json::from_str(&text)?;
     println!("user_row: {:?}", user_row);
     println!("user_row.id: {:?}", user_row.id);
-    println!("user_row.email: {}", &user_row.email);
-    println!("user_row.password: {}", &user_row.password);
-    let mut id_num = 0;
-    let mut count_num = 0;
-    let mut password_hash_str = String::new();
-
-    let ok = verify_password(&password, &user_row.password).expect("error , veryfy password");
-    println!("password ok? {}", ok);    
-    if ok == false {
-        json_response = json!({ "ret": -1 , "message": "error, email or password= NG".to_string() ,"data": "".to_string() });
-        return Ok(json_response.to_string());
-    }
+    //let mut count_num = 0;
     json_response = json!({ "ret": 1 , "message": "".to_string() ,"id": user_row.id });
     return Ok(json_response.to_string());
 }
