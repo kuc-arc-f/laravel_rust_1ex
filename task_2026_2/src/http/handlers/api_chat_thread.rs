@@ -68,6 +68,7 @@ pub async fn add(request: Request) -> laravel::Result<std::string::String> {
 }
 
 pub async fn delete(request: Request) -> laravel::Result<std::string::String> {
+   println!("#delete-start");
    dotenv().ok();
    let api_url = env::var("API_URL")
         .expect("API_URL が設定されていません");
@@ -75,11 +76,11 @@ pub async fn delete(request: Request) -> laravel::Result<std::string::String> {
     let req: DeletePost = request.parse()?;
     println!("id={:?}", req.id);
     let mut json_response = json!({ "ret": -1 , "message": "".to_string() , "data": "".to_string() });
-    return Ok(json_response.to_string());
+    //return Ok(json_response.to_string());
 
     let client = reqwest::Client::new();
     let sql= format!(r#"DELETE FROM thread  
-    WHERE id={})"# , req.id);
+    WHERE id={};"# , req.id);
     println!("sql={}", sql);    
     let send_body = SendPost {
         table: "thread".to_string(),
@@ -87,6 +88,16 @@ pub async fn delete(request: Request) -> laravel::Result<std::string::String> {
     };
     let api_path = format!("{api_url}/api/update");    
     println!("api_path={}", api_path);
+    let res = client
+        .post(&api_path)
+        .json(&send_body)
+        .send()
+        .await?;
+
+    let status = res.status();
+    let text = res.text().await?;
+    println!("Status: {}\nBody: {}", status, text); 
+
     return Ok(json_response.to_string());
 }
 pub async fn list(request: Request) -> laravel::Result<std::string::String> {

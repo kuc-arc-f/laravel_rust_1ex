@@ -71,6 +71,7 @@ pub async fn add(request: Request) -> laravel::Result<std::string::String> {
 }
 
 pub async fn delete(request: Request) -> laravel::Result<std::string::String> {
+   println!("#delete-start");
    dotenv().ok();
    let api_url = env::var("API_URL")
         .expect("API_URL が設定されていません");
